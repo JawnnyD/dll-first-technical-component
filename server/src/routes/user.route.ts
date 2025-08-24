@@ -52,7 +52,32 @@ router.get('/', (req: Request, res: Response) => {
   // log for debugging
   console.log('Sorted Results:', results);
 
-  res.send(results);
+  // declare variables for pagination
+  const totalResults = results.length;                                          // total number of users
+  const startIndex = (pageNumber - 1) * pageSize;                               // calculate starting index for specified page slicing the array
+  const paginatedResults = results.slice(startIndex, startIndex + pageSize);    // slice the array to get the current page results
+
+  // construct url for paging info (previous and next) 
+  const url = req.protocol + '://' + req.get('host') + req.baseUrl; // construct base URL without query parameters
+
+  // debugging log
+  console.log("URL:", url);
+
+  // create paging block with previous page, next page, and total results
+  const paging: any = { totalResults };
+
+  // add previous page link if not on the first page
+  if (pageNumber > 1) {
+    paging.previous = `${url}?page=${pageNumber-1}&size=${pageSize}${sortField ? `&sort=${sortField}` : ''}`;   // conditionally add sort parameter if it exists
+  }
+  
+  // add next page link if there are more results to show
+  if (pageNumber * pageSize < totalResults) {
+    paging.next = `${url}?page=${pageNumber+1}&size=${pageSize}${sortField ? `&sort=${sortField}` : ''}`;       // conditionally add sort parameter if it exists
+  }
+
+  // send JSON response with paginated results and paging info
+  res.json({ users: paginatedResults, paging });
 });
 
 export default router;
