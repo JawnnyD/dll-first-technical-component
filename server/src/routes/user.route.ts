@@ -34,7 +34,6 @@ router.get('/', (req: Request, res: Response) => {
 
   // check if sortField exists, if users array exists, and if sortField is a valid key in the user object
   if (sortField && results.length > 0 && Object.keys(results[0]).includes(sortField)) {
-    console.log(`Sorting by field: ${sortField}`);
     results.sort((a, b) => {
       // dynamic sorting based on the sortField
       // returns -1 if a < b, 1 if a > b, and 0 if equal
