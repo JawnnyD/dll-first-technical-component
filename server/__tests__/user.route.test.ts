@@ -1,7 +1,7 @@
 import request from 'supertest';
 import app from '../src/app';
 
-// Tests for the GET users/api route
+// Tests for the GET /api/users route
 describe('GET /api/users', () => {
   // Test to return all users
   it('returns all users by default', async () => {
