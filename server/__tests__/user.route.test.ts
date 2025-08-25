@@ -65,7 +65,7 @@ describe('GET /api/users', () => {
     }
   });
 
-  // Test: pagination combined with sorting by name
+  // Test pagination combined with sorting by name
   it('returns paginated users sorted by name', async () => {
     const res = await request(app).get('/api/users?size=2&page=2&sort=name');
     // status code
@@ -94,8 +94,8 @@ describe('GET /api/users', () => {
     }
   });
 
-  // Test: pagination combined with sorting by name
-  it('returns paginated users sorted by name', async () => {
+  // Test pagination combined with sorting by id
+  it('returns paginated users sorted by id', async () => {
     const res = await request(app).get('/api/users?size=2&page=2&sort=id');
     // status code
     expect(res.status).toBe(200);
